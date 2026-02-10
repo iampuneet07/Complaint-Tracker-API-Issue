@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin dashboard to manage complaints and issues">
+    <title>Admin Panel - Complaint Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <h1 class="header-title">Complaint / Issue Tracker</h1>
+            <nav class="header-nav">
+                <a href="/" class="nav-btn secondary">User Portal</a>
+                <a href="/admin" class="nav-btn primary">Admin Panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <h2 class="page-title">Admin Dashboard</h2>
+            <p class="page-subtitle">Manage and track all complaints efficiently</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-label">Total Complaints</div>
+                <div class="stat-value" id="total-count">0</div>
+            </div>
+            <div class="stat-card pending">
+                <div class="stat-label">Pending</div>
+                <div class="stat-value" id="pending-count">0</div>
+            </div>
+            <div class="stat-card resolved">
+                <div class="stat-label">Resolved</div>
+                <div class="stat-value" id="resolved-count">0</div>
+            </div>
+            <div class="stat-card rejected">
+                <div class="stat-label">Rejected</div>
+                <div class="stat-value" id="rejected-count">0</div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" class="search-input"
+                    placeholder="Search by ID, name, or subject...">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="resolved">Resolved</button>
+                <button class="filter-btn" data-filter="rejected">Rejected</button>
+            </div>
+        </div>
+
+        <div id="complaints-container">
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "complaint-tracker",
+  "version": "1.0.0",
+  "description": "Online Complaint/Issue Tracker System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["complaint", "tracker", "express", "nodejs"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

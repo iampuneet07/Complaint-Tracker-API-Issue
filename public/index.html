@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit your complaints and issues online - Get your tracking ID instantly">
+  <title>Complaint / Issue Tracker - User Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1 class="header-title">Complaint / Issue Tracker</h1>
+      <nav class="header-nav">
+        <a href="/" class="nav-btn primary">User Portal</a>
+        <a href="/admin" class="nav-btn secondary">Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">Submit a Complaint</h2>
+    <p class="page-subtitle">Fill out the form below to submit your complaint. You will receive a tracking ID.</p>
+
+    <div class="card fade-in" style="max-width: 800px; margin: 0 auto;">
+      <div class="card-header">
+        <h3 class="card-title">Complaint Details</h3>
+        <p class="card-description">Please provide accurate information so we can assist you better.</p>
+      </div>
+
+      <form id="complaint-form">
+        <div class="form-group">
+          <label for="name" class="form-label">
+            Full Name <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            class="form-input"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">
+            Email Address <span class="required">*</span>
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            class="form-input"
+            placeholder="your.email@example.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="subject" class="form-label">
+            Subject <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="subject" 
+            name="subject" 
+            class="form-input"
+            placeholder="Brief summary of your complaint"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description" class="form-label">
+            Description <span class="required">*</span>
+          </label>
+          <textarea 
+            id="description" 
+            name="description" 
+            class="form-textarea"
+            placeholder="Provide detailed information about your complaint..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <span>Submit Complaint</span>
+        </button>
+      </form>
+    </div>
+
+    <div id="success-card" class="card fade-in" style="max-width: 600px; margin: 2rem auto; display: none; background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%); border-color: rgba(0, 242, 254, 0.3);">
+      <div style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+        <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">Complaint Submitted Successfully!</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Your complaint has been recorded. Please save your tracking ID.</p>
+        
+        <div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem;">
+          <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Your Tracking ID</div>
+          <div id="tracking-id" style="font-size: 2rem; font-weight: 800; color: #00f2fe; letter-spacing: 2px;"></div>
+        </div>
+
+        <button onclick="submitAnother()" class="btn btn-primary">
+          <span>Submit Another Complaint</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById('complaint-form');
+    const successCard = document.getElementById('success-card');
+    const trackingIdElement = document.getElementById('tracking-id');
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    // Handle form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        description: document.getElementById('description').value
+      };
+
+      try {
+        const response = await fetch('/complaints', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Hide form
+          document.querySelector('.card').style.display = 'none';
+          document.querySelector('.page-title').style.display = 'none';
+          document.querySelector('.page-subtitle').style.display = 'none';
+          
+          // Show success card with tracking ID
+          trackingIdElement.textContent = data.data.id;
+          successCard.style.display = 'block';
+          
+          // Show success toast
+          showToast('Complaint submitted successfully!', 'success');
+          
+          // Reset form
+          form.reset();
+        } else {
+          showToast(data.message || 'Failed to submit complaint', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('An error occurred. Please try again.', 'error');
+      }
+    });
+
+    // Submit another complaint
+    function submitAnother() {
+      successCard.style.display = 'none';
+      document.querySelector('.card').style.display = 'block';
+      document.querySelector('.page-title').style.display = 'block';
+      document.querySelector('.page-subtitle').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
